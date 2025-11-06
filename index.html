@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StudyLink+ — Rede de Estudos</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Supabase SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <header>
+        <h1>📚 StudyLink+</h1>
+        <button id="themeToggle" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main>
+        <!-- Tela de boas-vindas / entrada (opcional) -->
+        <section id="welcomePage" class="visible">
+            <div class="center">
+                <h2>Bem-vindo ao StudyLink+</h2>
+                <p>Conecte-se com seu e-mail para gerenciar grupos, chat e metas.</p>
+                <button id="enterBtn">Entrar</button>
+            </div>
+        </section>
+
+        <!-- Tela de Login/Cadastro -->
+        <section id="loginPage" class="hidden">
+            <div class="card">
+                <h2>Login / Cadastro</h2>
+                <input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username" />
+                <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" />
+                <div class="row">
+                    <button id="loginBtn">Entrar</button>
+                    <button id="registerBtn">Cadastrar</button>
+                </div>
+                <p id="authMessage" class="muted"></p>
+                <button id="backToWelcome" class="link-like">Voltar</button>
+            </div>
+        </section>
+
+        <!-- Dashboard (após login) -->
+        <section id="dashboard" class="hidden">
+            <nav class="top-row">
+                <div>
+                    <button id="createGroupBtn">+ Grupo</button>
+                    <button id="toggleChatBtn">Abrir Chat</button>
+                </div>
+                <div>
+                    <span id="userEmail" class="muted"></span>
+                    <button id="logoutBtn">🚪 Sair</button>
+                </div>
+            </nav>
+
+            <div class="grid">
+                <aside class="panel">
+                    <h3>Seus Grupos</h3>
+                    <ul id="groups"></ul>
+                </aside>
+
+                <section class="panel" id="mainPanel">
+                    <h3>🎯 Metas da Semana</h3>
+                    <input id="goalInput" placeholder="Ex: Estudar 3h de Matemática" />
+                    <button id="addGoalBtn">Salvar Meta</button>
+                    <ul id="goals"></ul>
+
+                    <div id="chatSection" class="hidden">
+                        <h3>💬 Chat do Grupo</h3>
+                        <div id="messages" class="messagesBox"></div>
+                        <div class="row">
+                            <input id="messageInput" placeholder="Digite uma mensagem..." />
+                            <button id="sendMsgBtn">Enviar</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyLink+ — Rede de Estudos</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
